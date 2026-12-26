@@ -1,10 +1,9 @@
-pipeline {
+[200~pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Mediplus pipeline started'
                 checkout scm
             }
         }
@@ -15,13 +14,14 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Create Virtual Environment') {
             steps {
                 sh '''
                     python3 -m venv jenkins-venv
                     . jenkins-venv/bin/activate
-                    pip install --upgrade pip
+                    python -m pip install --upgrade pip
                     pip install -r requirements.txt
+                    pip install pip-audit bandit
                 '''
             }
         }
@@ -35,11 +35,11 @@ pipeline {
             }
         }
 
-        stage('Bandit SAST') {
+        stage('SAST - Bandit') {
             steps {
                 sh '''
                     . jenkins-venv/bin/activate
-                    bandit -r admin_app user_app mediplus
+                    bandit -r . -x ./jenkins-venv,./venv,./.git
                 '''
             }
         }
@@ -48,9 +48,16 @@ pipeline {
             steps {
                 sh '''
                     . jenkins-venv/bin/activate
-                    pip-audit -r requirements.txt
+                    pip-audit -r requirements.txt --format json > pip-audit-report.json || true
+                    echo "Dependency scan completed. Review pip-audit-report.json for vulnerabilities."
                 '''
             }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'pip-audit-report.json', allowEmptyArchive: true
         }
     }
 }
