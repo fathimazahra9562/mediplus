@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -49,8 +50,25 @@ pipeline {
                 sh '''
                     . jenkins-venv/bin/activate
                     pip-audit -r requirements.txt --format json > pip-audit-report.json || true
-                    echo "Dependency scan completed. Review pip-audit-report.json for vulnerabilities."
+                    echo "Dependency scan completed."
                 '''
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=mediplus \
+                            -Dsonar.projectName=Mediplus \
+                            -Dsonar.sources=. \
+                            -Dsonar.exclusions=**/venv/**,**/jenkins-venv/**,**/.git/**,**/static/**,**/media/**
+                        """
+                    }
+                }
             }
         }
     }
@@ -61,3 +79,4 @@ pipeline {
         }
     }
 }
+
