@@ -1,0 +1,29 @@
+# Git
+.git
+.gitignore
+
+# Python environments
+venv/
+.venv/
+jenkins-venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3.backup
+
+# Static and media files
+staticfiles/
+media/
+
+# Secrets
+.env
+.env.*
+
+# Logs
+*.log
