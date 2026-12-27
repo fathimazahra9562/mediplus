@@ -1,0 +1,28 @@
+Mediplus Trivy Security Investigation
+Date: 28 December 2026
+
+1. Python setuptools finding
+CVE: CVE-2025-47273
+Trivy SBOM version: 70.3.0
+Actual installed setuptools version: 84.2.1
+Base image pip show: setuptools not installed
+Embedded pip SBOM: contains setuptools 70.3.0
+Bundled setuptools directory: absent
+Vulnerable package_index.py: absent
+
+Conclusion:
+The Trivy finding originates from pip's embedded SBOM metadata.
+The vulnerable setuptools package was not found installed during verification.
+
+2. Debian OS findings
+Critical: 0
+High: 53
+Medium: 83
+Low: 68
+
+APT upgrade check:
+No upgradable packages were listed.
+
+Note:
+The Debian HIGH findings remain under investigation.
+Do not classify them as resolved.
