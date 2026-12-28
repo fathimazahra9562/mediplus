@@ -1,5 +1,5 @@
-
 from django.shortcuts import render, redirect
+from django.contrib.auth.hashers import make_password
 from mediplus.models import user_details, doctor_details
 from user_app.models import appointment_details
 
@@ -25,13 +25,18 @@ def userupdate(request, id):
 
 # Save updated user details
 def userupdates(request, id):
-    data = user_details.objects.get(id=id)
+    data = user_details.objects.get(pk=id)
 
     if request.method == "POST":
         data.username = request.POST.get("username")
         data.useremail = request.POST.get("useremail")
         data.userphone = request.POST.get("userphone")
-        data.userpassword = request.POST.get("userpassword")
+
+        # Update password only when a new password is entered
+        new_password = request.POST.get("userpassword", "").strip()
+
+        if new_password:
+            data.userpassword = make_password(new_password)
 
         if "userphoto" in request.FILES:
             data.userphoto = request.FILES["userphoto"]
@@ -39,7 +44,7 @@ def userupdates(request, id):
         data.save()
         return redirect(userview)
 
-    return render(request, 'userupdate.html', {"data": data})
+    return render(request, 'userupdate.html', {'result': data})
 
 
 # Register doctor

@@ -4,69 +4,95 @@
 <section class="contact-us section">
     <div class="container">
         <div class="inner">
-            <div class="row"> 
+            <div class="row">
                 <div class="col-lg-12">
                     <div class="contact-us-form">
-                        <h2>user update</h2>  
+                        <h2>Update User Details</h2>
 
-```
-                    <form class="form" method="POST" action="userupdates/{{result.id}}" enctype="multipart/form-data">
-                        {% csrf_token %}
+                        <form class="form" method="POST"
+                              action="/userupdate/userupdates/{{ result.id }}"
+                              enctype="multipart/form-data">
 
-                        <div class="row">
-                            <div class="col-lg-6">
-                                
-                                <!-- Show existing image -->
-                                <div class="form-group">
-                                    <p>Current Photo:</p>
-                                    <img src="{{ result.userphoto.url }}" alt="no image" style="width:200px;height:200px;">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-lg-6">
+
+                                    <div class="form-group">
+                                        <p>Current Photo:</p>
+
+                                        {% if result.userphoto %}
+                                            <img src="{{ result.userphoto.url }}"
+                                                 alt="User photo"
+                                                 style="width:200px;height:200px;">
+                                        {% else %}
+                                            <p>No photo available</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="file"
+                                               name="userphoto"
+                                               accept="image/*">
+                                        <small>Leave empty to keep the current photo.</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text"
+                                               name="username"
+                                               placeholder="Name"
+                                               required
+                                               value="{{ result.username }}">
+                                    </div>
                                 </div>
 
-                                <!-- Optional file upload (NOT required) -->
-                                <div class="form-group">
-                                    <input type="file" name="userphoto" placeholder="Photo">
-                                    <small>Leave empty if you don't want to change photo</small>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input type="email"
+                                               name="useremail"
+                                               placeholder="Email"
+                                               required
+                                               value="{{ result.useremail }}">
+                                    </div>
                                 </div>
 
-                                <div class="form-group">
-                                    <input type="text" name="username" placeholder="Name" required value="{{result.username}}">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input type="text"
+                                               name="userphone"
+                                               placeholder="Phone"
+                                               required
+                                               value="{{ result.userphone }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input type="password"
+                                               name="userpassword"
+                                               placeholder="New password (optional)"
+                                               autocomplete="new-password">
+                                        <small>
+                                            Leave blank to keep the current password.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-group login-btn">
+                                        <button class="btn" type="submit">
+                                            Update
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
+                        </form>
 
-                            <div class="col-lg-6">
-                                <div class="form-group">
-                                    <input type="email" name="useremail" placeholder="Email" required value="{{result.useremail}}">
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="form-group">
-                                    <input type="text" name="userphone" placeholder="Phone" required value="{{result.userphone}}">
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6">
-                                <div class="form-group">
-                                    <input type="password" name="userpassword" placeholder="Password" required value="{{result.userpassword}}">
-                                </div>
-                            </div>
-
-                            <div class="col-12">
-                                <div class="form-group login-btn">
-                                    <button class="btn" type="submit">Update</button>
-                                </div>
-                            </div>
-
-                        </div>
-                    </form>
-
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-```
-
 </section>
 
 {% include 'footer.html' %}
